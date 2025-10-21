@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warlord Gaming - PC Games Collection</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6C5CE7;
+            --secondary: #A29BFE;
+            --accent: #FF7675;
+            --teal: #00CEC9;
+            --dark: #0F0F1A;
+            --darker: #090914;
+            --text: #F5F6FA;
+            --gray: #B8B8CC;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+        }
+        
+        .main-header {
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            padding: 15px 0;
+            border-bottom: 2px solid var(--primary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .gaming-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--primary), var(--teal));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(108, 92, 231, 0.5);
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+        
+        .logo-subtitle {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+        
+        .navbar-custom {
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(108, 92, 231, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .nav-link-custom {
+            color: var(--text) !important;
+            font-weight: 500;
+            margin: 0 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 15px !important;
+            border-radius: 5px;
+        }
+        
+        .nav-link-custom:hover {
+            color: var(--primary) !important;
+            background: rgba(108, 92, 231, 0.1);
+        }
+        
+        .nav-link-custom.active {
+            color: var(--primary) !important;
+            background: rgba(108, 92, 231, 0.15);
+        }
+        
+        .nav-link-custom::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 15px;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link-custom:hover::after,
+        .nav-link-custom.active::after {
+            width: calc(100% - 30px);
+        }
+        
+        .search-bar {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(108, 92, 231, 0.3);
+            color: var(--text);
+            border-radius: 30px;
+            padding: 10px 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .search-bar:focus {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.25rem rgba(108, 92, 231, 0.25);
+            color: var(--text);
+        }
+        
+        .user-actions .btn {
+            color: var(--text);
+            background: rgba(108, 92, 231, 0.2);
+            border: 1px solid rgba(108, 92, 231, 0.4);
+            border-radius: 30px;
+            padding: 8px 20px;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+        }
+        
+        .user-actions .btn:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+        }
+        
+        .games-hero {
+            background: linear-gradient(rgba(15, 15, 26, 0.85), rgba(15, 15, 26, 0.9)), 
+                        url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 150px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .games-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(108, 92, 231, 0.2) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 118, 117, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 20% 80%, rgba(0, 206, 201, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--primary), var(--teal), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.1;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: var(--secondary);
+            line-height: 1.6;
+        }
+        
+        .btn-primary-custom {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(108, 92, 231, 0.6);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+        
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        .games-section {
+            background: linear-gradient(var(--darker) 0%, var(--dark) 100%);
+        }
+        
+        .game-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(108, 92, 231, 0.2);
+            height: 100%;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(108, 92, 231, 0.3);
+            border-color: var(--primary);
+        }
+        
+        .game-img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .game-card:hover .game-img {
+            transform: scale(1.05);
+        }
+        
+        .game-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .game-card-body {
+            padding: 25px;
+        }
+        
+        .game-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        
+        .game-description {
+            color: var(--gray);
+            margin-bottom: 15px;
+            line-height: 1.5;
+            font-size: 0.9rem;
+            height: 60px;
+            overflow: hidden;
+        }
+        
+        .game-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .game-rating {
+            color: gold;
+        }
+        
+        .game-price {
+            font-weight: 700;
+            color: var(--teal);
+        }
+        
+        .game-specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .spec-tag {
+            background: rgba(108, 92, 231, 0.2);
+            color: var(--secondary);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        .game-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .game-btn {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        .game-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(108, 92, 231, 0.4);
+        }
+        
+        .wishlist-btn {
+            background: transparent;
+            border: 1px solid var(--teal);
+            color: var(--teal);
+            width: 45px;
+            border-radius: 50%;
+        }
+        
+        .wishlist-btn:hover {
+            background: var(--teal);
+            color: var(--dark);
+        }
+        
+        .filter-section {
+            background: linear-gradient(var(--dark) 0%, var(--darker) 100%);
+            padding: 40px 0;
+        }
+        
+        .filter-group {
+            margin-bottom: 20px;
+        }
+        
+        .filter-title {
+            color: var(--text);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .filter-btn {
+            background: rgba(108, 92, 231, 0.2);
+            border: 1px solid rgba(108, 92, 231, 0.3);
+            color: var(--secondary);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .price-range {
+            width: 100%;
+            margin: 10px 0;
+        }
+        
+        .price-labels {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .footer {
+            background: var(--darker);
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(108, 92, 231, 0.3);
+        }
+        
+        .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--primary), var(--teal));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+        
+        .footer-description {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(108, 92, 231, 0.2);
+            color: var(--secondary);
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .footer-heading {
+            color: var(--text);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--primary);
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--teal);
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(108, 92, 231, 0.2);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .gaming-logo {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .gaming-logo {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo-container">
+                <h1 class="gaming-logo">WARLORD</h1>
+                <div>
+                    <div class="logo-subtitle">GAMING</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-nav">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom active" href="games.html">PC Games</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="community.html">Community</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="news.html">News</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="support.html">Support</a>
+                    </li>
+                </ul>
+                <form class="d-flex me-3">
+                    <input class="form-control search-bar" type="search" placeholder="Search games..." aria-label="Search">
+                </form>
+                <div class="user-actions d-flex align-items-center">
+                    <button class="btn">Login</button>
+                    <button class="btn">Register</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="games-hero">
+        <div class="container">
+            <h1 class="hero-title">PC GAMES COLLECTION</h1>
+            <p class="hero-subtitle">Discover the ultimate PC gaming experience with our curated collection of AAA titles, indie gems, and exclusive releases.</p>
+            <button class="btn btn-primary-custom">BROWSE ALL GAMES</button>
+        </div>
+    </section>
+
+    <section class="filter-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3">
+                    <div class="filter-group">
+                        <h4 class="filter-title">Categories</h4>
+                        <div class="filter-options">
+                            <button class="btn filter-btn active">All Games</button>
+                            <button class="btn filter-btn">Action</button>
+                            <button class="btn filter-btn">RPG</button>
+                            <button class="btn filter-btn">Strategy</button>
+                            <button class="btn filter-btn">FPS</button>
+                            <button class="btn filter-btn">Adventure</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="filter-group">
+                        <h4 class="filter-title">Price Range</h4>
+                        <input type="range" class="price-range" min="0" max="100" value="100">
+                        <div class="price-labels">
+                            <span>$0</span>
+                            <span>$100+</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="filter-group">
+                        <h4 class="filter-title">Sort By</h4>
+                        <div class="filter-options">
+                            <button class="btn filter-btn active">Popular</button>
+                            <button class="btn filter-btn">Newest</button>
+                            <button class="btn filter-btn">Price</button>
+                            <button class="btn filter-btn">Rating</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="filter-group">
+                        <h4 class="filter-title">Features</h4>
+                        <div class="filter-options">
+                            <button class="btn filter-btn">Multiplayer</button>
+                            <button class="btn filter-btn">Single Player</button>
+                            <button class="btn filter-btn">Co-op</button>
+                            <button class="btn filter-btn">VR</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="games-section section-padding">
+        <div class="container">
+            <h2 class="section-title">FEATURED PC GAMES</h2>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="game-card">
+                        <div style="position: relative;">
+                            <img src="https://images.unsplash.com/photo-1592155931584-901ac15763e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="game-img" alt="Cyberpunk 2077">
+                            <div class="game-badge">NEW</div>
+                        </div>
+                        <div class="game-card-body">
+                            <h3 class="game-title">Cyberpunk 2077</h3>
+                            <p class="game-description">An open-world, action-adventure RPG set in the megalopolis of Night City.</p>
+                            <div class="game-meta">
+                                <div class="game-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <div class="game-price">$49.99</div>
+                            </div>
+                            <div class="game-specs">
+                                <span class="spec-tag">Open World</span>
+                                <span class="spec-tag">RPG</span>
+                                <span class="spec-tag">FPS</span>
+                            </div>
+                            <div class="game-actions">
+                                <button class="btn game-btn">BUY NOW</button>
+                                <button class="btn wishlist-btn"><i class="far fa-heart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="game-card">
+                        <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="game-img" alt="Elden Ring">
+                        <div class="game-card-body">
+                            <h3 class="game-title">Elden Ring</h3>
+                            <p class="game-description">A fantasy action-RPG adventure set within a world created by Hidetaka Miyazaki and George R. R. Martin.</p>
+                            <div class="game-meta">
+                                <div class="game-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="game-price">$59.99</div>
+                            </div>
+                            <div class="game-specs">
+                                <span class="spec-tag">RPG</span>
+                                <span class="spec-tag">Souls-like</span>
+                                <span class="spec-tag">Open World</span>
+                            </div>
+                            <div class="game-actions">
+                                <button class="btn game-btn">BUY NOW</button>
+                                <button class="btn wishlist-btn"><i class="far fa-heart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="game-card">
+                        <div style="position: relative;">
+                            <img src="https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="game-img" alt="Call of Duty">
+                            <div class="game-badge">SALE</div>
+                        </div>
+                        <div class="game-card-body">
+                            <h3 class="game-title">Call of Duty: Modern Warfare II</h3>
+                            <p class="game-description">The latest installment in the iconic first-person shooter franchise with enhanced gameplay and graphics.</p>
+                            <div class="game-meta">
+                                <div class="game-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <div class="game-price">$39.99 <small class="text-decoration-line-through text-muted">$69.99</small></div>
+                            </div>
+                            <div class="game-specs">
+                                <span class="spec-tag">FPS</span>
+                                <span class="spec-tag">Multiplayer</span>
+                                <span class="spec-tag">Action</span>
+                            </div>
+                            <div class="game-actions">
+                                <button class="btn game-btn">BUY NOW</button>
+                                <button class="btn wishlist-btn"><i class="far fa-heart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="game-card">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="game-img" alt="The Witcher 3">
+                        <div class="game-card-body">
+                            <h3 class="game-title">The Witcher 3: Wild Hunt</h3>
+                            <p class="game-description">A story-driven open world RPG set in a visually stunning fantasy universe full of meaningful choices.</p>
+                            <div class="game-meta">
+                                <div class="game-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="game-price">$29.99</div>
+                            </div>
+                            <div class="game-specs">
+                                <span class="spec-tag">RPG</span>
+                                <span class="spec-tag">Open World</span>
+                                <span class="spec-tag">Fantasy</span>
+                            </div>
+                            <div class="game-actions">
+                                <button class="btn game-btn">BUY NOW</button>
+                                <button class="btn wishlist-btn"><i class="far fa-heart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="game-card">
+                        <div style="position: relative;">
+                            <img src="https://images.unsplash.com/photo-1607853554439-0069ec0f29b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="game-img" alt="Assassin's Creed">
+                            <div class="game-badge">PRE-ORDER</div>
+                        </div>
+                        <div class="game-card-body">
+                            <h3 class="game-title">Assassin's Creed Mirage</h3>
+                            <p class="game-description">Return to the roots of the franchise with a focus on stealth, parkour, and assassinations in 9th century Baghdad.</p>
+                            <div class="game-meta">
+                                <div class="game-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <div class="game-price">$59.99</div>
+                            </div>
+                            <div class="game-specs">
+                                <span class="spec-tag">Stealth</span>
+                                <span class="spec-tag">Action</span>
+                                <span class="spec-tag">Adventure</span>
+                            </div>
+                            <div class="game-actions">
+                                <button class="btn game-btn">PRE-ORDER</button>
+                                <button class="btn wishlist-btn"><i class="far fa-heart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="game-card">
+                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="game-img" alt="Starfield">
+                        <div class="game-card-body">
+                            <h3 class="game-title">Starfield</h3>
+                            <p class="game-description">Bethesda Game Studios' next generation role-playing game set amongst the stars.</p>
+                            <div class="game-meta">
+                                <div class="game-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <div class="game-price">$69.99</div>
+                            </div>
+                            <div class="game-specs">
+                                <span class="spec-tag">RPG</span>
+                                <span class="spec-tag">Space</span>
+                                <span class="spec-tag">Open World</span>
+                            </div>
+                            <div class="game-actions">
+                                <button class="btn game-btn">BUY NOW</button>
+                                <button class="btn wishlist-btn"><i class="far fa-heart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <button class="btn btn-primary-custom">LOAD MORE GAMES</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <div class="footer-logo">WARLORD GAMING</div>
+                    <p class="footer-description">Your ultimate destination for gaming. Discover new worlds, connect with players, and experience gaming like never before.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+                    <h5 class="footer-heading">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="games.html">PC Games</a></li>
+                        <li><a href="community.html">Community</a></li>
+                        <li><a href="news.html">News</a></li>
+                        <li><a href="support.html">Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+                    <h5 class="footer-heading">Game Categories</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Action</a></li>
+                        <li><a href="#">RPG</a></li>
+                        <li><a href="#">Strategy</a></li>
+                        <li><a href="#">FPS</a></li>
+                        <li><a href="#">Adventure</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4">
+                    <h5 class="footer-heading">Newsletter</h5>
+                    <p class="footer-description">Subscribe to get updates on new game releases and special offers.</p>
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Your email" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(108,92,231,0.3); color: var(--text);">
+                        <button class="btn btn-primary-custom" type="button">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Warlord Gaming. All rights reserved. | Designed for Gamers by Gamers</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar-custom');
+            if (window.scrollY > 100) {
+                navbar.classList.add('sticky-nav');
+            } else {
+                navbar.classList.remove('sticky-nav');
+            }
+        });
+
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+
+        document.querySelectorAll('.wishlist-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const icon = this.querySelector('i');
+                if (icon.classList.contains('far')) {
+                    icon.classList.remove('far');
+                    icon.classList.add('fas');
+                    this.style.background = 'var(--accent)';
+                    this.style.color = 'white';
+                    this.style.borderColor = 'var(--accent)';
+                } else {
+                    icon.classList.remove('fas');
+                    icon.classList.add('far');
+                    this.style.background = 'transparent';
+                    this.style.color = 'var(--teal)';
+                    this.style.borderColor = 'var(--teal)';
+                }
+            });
+        });
+
+        document.querySelectorAll('.game-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const gameTitle = this.closest('.game-card').querySelector('.game-title').textContent;
+                alert(`Added "${gameTitle}" to your cart!`);
+            });
+        });
+    </script>
+</body>
+</html>

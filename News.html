@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warlord Gaming - News & Updates</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6C5CE7;
+            --secondary: #A29BFE;
+            --accent: #FF7675;
+            --teal: #00CEC9;
+            --dark: #0F0F1A;
+            --darker: #090914;
+            --text: #F5F6FA;
+            --gray: #B8B8CC;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+        }
+        
+        
+        .main-header {
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            padding: 15px 0;
+            border-bottom: 2px solid var(--primary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .gaming-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--primary), var(--teal));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(108, 92, 231, 0.5);
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+        
+        .logo-subtitle {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+        
+        
+        .navbar-custom {
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(108, 92, 231, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .nav-link-custom {
+            color: var(--text) !important;
+            font-weight: 500;
+            margin: 0 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 15px !important;
+            border-radius: 5px;
+        }
+        
+        .nav-link-custom:hover {
+            color: var(--primary) !important;
+            background: rgba(108, 92, 231, 0.1);
+        }
+        
+        .nav-link-custom.active {
+            color: var(--primary) !important;
+            background: rgba(108, 92, 231, 0.15);
+        }
+        
+        .nav-link-custom::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 15px;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link-custom:hover::after,
+        .nav-link-custom.active::after {
+            width: calc(100% - 30px);
+        }
+        
+        .search-bar {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(108, 92, 231, 0.3);
+            color: var(--text);
+            border-radius: 30px;
+            padding: 10px 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .search-bar:focus {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.25rem rgba(108, 92, 231, 0.25);
+            color: var(--text);
+        }
+        
+        .user-actions .btn {
+            color: var(--text);
+            background: rgba(108, 92, 231, 0.2);
+            border: 1px solid rgba(108, 92, 231, 0.4);
+            border-radius: 30px;
+            padding: 8px 20px;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+        }
+        
+        .user-actions .btn:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+        }
+        
+        
+        .news-hero {
+            background: linear-gradient(rgba(15, 15, 26, 0.85), rgba(15, 15, 26, 0.9)), 
+                        url('https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 150px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .news-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(108, 92, 231, 0.2) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 118, 117, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 20% 80%, rgba(0, 206, 201, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--primary), var(--teal), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.1;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: var(--secondary);
+            line-height: 1.6;
+        }
+        
+        .btn-primary-custom {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(108, 92, 231, 0.6);
+        }
+        
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+        
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        
+        .featured-news {
+            background: linear-gradient(var(--darker) 0%, var(--dark) 100%);
+        }
+        
+        .featured-article {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(108, 92, 231, 0.2);
+            height: 100%;
+        }
+        
+        .featured-article:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(108, 92, 231, 0.3);
+            border-color: var(--primary);
+        }
+        
+        .article-image {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .article-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .article-content {
+            padding: 25px;
+        }
+        
+        .article-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .article-meta i {
+            color: var(--teal);
+            margin-right: 5px;
+        }
+        
+        .article-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text);
+            line-height: 1.3;
+        }
+        
+        .article-excerpt {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .read-more {
+            color: var(--teal);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .read-more:hover {
+            color: var(--primary);
+            gap: 10px;
+        }
+        
+        
+        .news-grid {
+            background: linear-gradient(var(--dark) 0%, var(--darker) 100%);
+        }
+        
+        .news-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(108, 92, 231, 0.2);
+            margin-bottom: 30px;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(108, 92, 231, 0.3);
+            border-color: var(--primary);
+        }
+        
+        .news-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .news-content {
+            padding: 20px;
+        }
+        
+        .news-category {
+            display: inline-block;
+            background: rgba(108, 92, 231, 0.2);
+            color: var(--secondary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .news-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text);
+            line-height: 1.3;
+        }
+        
+        .news-excerpt {
+            color: var(--gray);
+            margin-bottom: 15px;
+            line-height: 1.5;
+            font-size: 0.9rem;
+        }
+        
+        
+        .categories-section {
+            background: linear-gradient(var(--darker) 0%, var(--dark) 100%);
+        }
+        
+        .category-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .category-btn {
+            background: rgba(108, 92, 231, 0.2);
+            border: 1px solid rgba(108, 92, 231, 0.3);
+            color: var(--secondary);
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .category-btn:hover,
+        .category-btn.active {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        
+        .newsletter-section {
+            background: linear-gradient(rgba(15, 15, 26, 0.9), rgba(15, 15, 26, 0.9)), 
+                        url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .newsletter-card {
+            background: rgba(15, 15, 26, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 50px;
+            text-align: center;
+            border: 1px solid rgba(108, 92, 231, 0.3);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-icon {
+            font-size: 3rem;
+            color: var(--teal);
+            margin-bottom: 20px;
+        }
+        
+        .newsletter-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+        
+        .newsletter-description {
+            color: var(--gray);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(108, 92, 231, 0.3);
+            border-radius: 30px;
+            padding: 12px 20px;
+            color: var(--text);
+        }
+        
+        .newsletter-btn {
+            background: var(--primary);
+            border: 1px solid var(--primary);
+            border-radius: 30px;
+            color: white;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .newsletter-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+
+        .footer {
+            background: var(--darker);
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(108, 92, 231, 0.3);
+        }
+        
+        .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--primary), var(--teal));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+        
+        .footer-description {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(108, 92, 231, 0.2);
+            color: var(--secondary);
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .footer-heading {
+            color: var(--text);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--primary);
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--teal);
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(108, 92, 231, 0.2);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .gaming-logo {
+                font-size: 2.2rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .gaming-logo {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.7rem;
+            }
+            
+            .newsletter-card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="main-header">
+        <div class="container">
+            <div class="logo-container">
+                <h1 class="gaming-logo">WARLORD</h1>
+                <div>
+                    <div class="logo-subtitle">GAMING</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-nav">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="games.html">Games</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="community.html">Community</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom active" href="News.html">News</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="support.html">Support</a>
+                    </li>
+                </ul>
+                <form class="d-flex me-3">
+                    <input class="form-control search-bar" type="search" placeholder="Search news..." aria-label="Search">
+                </form>
+                <div class="user-actions d-flex align-items-center">
+                    <button class="btn">Login</button>
+                    <button class="btn">Register</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    
+    <section class="news-hero">
+        <div class="container">
+            <h1 class="hero-title">GAMING NEWS & UPDATES</h1>
+            <p class="hero-subtitle">Stay updated with the latest gaming news, releases, patches, and industry insights from Warlord Gaming.</p>
+            <button class="btn btn-primary-custom">SUBSCRIBE TO NEWS <i class="fas fa-newspaper ms-2"></i></button>
+        </div>
+    </section>
+
+
+    <section class="featured-news section-padding">
+        <div class="container">
+            <h2 class="section-title">FEATURED STORIES</h2>
+            
+            <div class="row g-4">
+                
+                <div class="col-lg-6">
+                    <div class="featured-article">
+                        <div style="position: relative;">
+                            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" class="article-image" alt="Cyberpunk Expansion">
+                            <div class="article-badge">EXCLUSIVE</div>
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta">
+                                <span><i class="fas fa-calendar"></i> July 12, 2023</span>
+                                <span><i class="fas fa-user"></i> Alex Johnson</span>
+                                <span><i class="fas fa-eye"></i> 2.4K Views</span>
+                            </div>
+                            <h3 class="article-title">Cyberpunk 2077: Phantom Liberty Expansion Releases Next Month</h3>
+                            <p class="article-excerpt">CD Projekt Red announces the massive Phantom Liberty expansion featuring Idris Elba, with new story content, gameplay mechanics, and the complete overhaul of Night City.</p>
+                            <a href="#" class="read-more">
+                                Read Full Story <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                
+                <div class="col-lg-6">
+                    <div class="featured-article">
+                        <div style="position: relative;">
+                            <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" class="article-image" alt="Summer Championship">
+                            <div class="article-badge">BREAKING</div>
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta">
+                                <span><i class="fas fa-calendar"></i> July 10, 2023</span>
+                                <span><i class="fas fa-user"></i> Sarah Chen</span>
+                                <span><i class="fas fa-eye"></i> 1.8K Views</span>
+                            </div>
+                            <h3 class="article-title">Warlord Summer Championship 2023: Record $500,000 Prize Pool</h3>
+                            <p class="article-excerpt">The biggest esports tournament in Warlord Gaming history kicks off next month with record-breaking prize money and international teams competing across 5 game titles.</p>
+                            <a href="#" class="read-more">
+                                Read Full Story <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="categories-section section-padding">
+        <div class="container">
+            <div class="category-filter">
+                <button class="btn category-btn active">All News</button>
+                <button class="btn category-btn">Game Releases</button>
+                <button class="btn category-btn">Updates & Patches</button>
+                <button class="btn category-btn">Esports</button>
+                <button class="btn category-btn">Industry News</button>
+                <button class="btn category-btn">Reviews</button>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="news-grid section-padding">
+        <div class="container">
+            <div class="row">
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="news-card">
+                        <img src="https://images.unsplash.com/photo-1592155931584-901ac15763e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="news-image" alt="Starfield Release">
+                        <div class="news-content">
+                            <span class="news-category">Game Releases</span>
+                            <h3 class="news-title">Starfield Early Access Begins Next Week</h3>
+                            <p class="news-excerpt">Bethesda's highly anticipated space RPG enters early access with overwhelmingly positive initial reviews from critics.</p>
+                            <div class="article-meta">
+                                <span><i class="fas fa-calendar"></i> July 8, 2023</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="news-card">
+                        <img src="https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="news-image" alt="Valorant Update">
+                        <div class="news-content">
+                            <span class="news-category">Updates & Patches</span>
+                            <h3 class="news-title">Valorant Episode 7 Brings New Map and Agent</h3>
+                            <p class="news-excerpt">Riot Games introduces Sunset map and Turkish agent in the latest competitive update for Valorant.</p>
+                            <div class="article-meta">
+                                <span><i class="fas fa-calendar"></i> July 5, 2023</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            
+                <div class="col-lg-4 col-md-6">
+                    <div class="news-card">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="news-image" alt="Esports Tournament">
+                        <div class="news-content">
+                            <span class="news-category">Esports</span>
+                            <h3 class="news-title">Team Phoenix Wins International Dota 2 Championship</h3>
+                            <p class="news-excerpt">Underdog team takes home $3 million prize in shocking upset at The International 2023.</p>
+                            <div class="article-meta">
+                                <span><i class="fas fa-calendar"></i> July 3, 2023</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="news-card">
+                        <img src="https://images.unsplash.com/photo-1607853554439-0069ec0f29b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="news-image" alt="Assassin's Creed">
+                        <div class="news-content">
+                            <span class="news-category">Game Releases</span>
+                            <h3 class="news-title">Assassin's Creed Mirage Release Date Confirmed</h3>
+                            <p class="news-excerpt">Ubisoft announces October release for the back-to-basics Assassin's Creed installment set in Baghdad.</p>
+                            <div class="article-meta">
+                                <span><i class="fas fa-calendar"></i> June 28, 2023</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="news-card">
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="news-image" alt="Gaming Hardware">
+                        <div class="news-content">
+                            <span class="news-category">Industry News</span>
+                            <h3 class="news-title">Next-Gen Console Sales Surpass 50 Million Units</h3>
+                            <p class="news-excerpt">PS5 and Xbox Series X|S achieve milestone faster than any previous console generation in history.</p>
+                            <div class="article-meta">
+                                <span><i class="fas fa-calendar"></i> June 25, 2023</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="news-card">
+                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="news-image" alt="Game Review">
+                        <div class="news-content">
+                            <span class="news-category">Reviews</span>
+                            <h3 class="news-title">Final Fantasy XVI Review: A Masterpiece of Modern RPGs</h3>
+                            <p class="news-excerpt">Square Enix delivers one of the best RPG experiences of the generation with stunning visuals and combat.</p>
+                            <div class="article-meta">
+                                <span><i class="fas fa-calendar"></i> June 22, 2023</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <button class="btn btn-primary-custom">LOAD MORE NEWS</button>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="newsletter-section section-padding">
+        <div class="container">
+            <div class="newsletter-card">
+                <div class="newsletter-icon">
+                    <i class="fas fa-newspaper"></i>
+                </div>
+                <h2 class="newsletter-title">Stay Updated</h2>
+                <p class="newsletter-description">Subscribe to our newsletter and never miss important gaming news, updates, and exclusive content from Warlord Gaming.</p>
+                <form class="newsletter-form">
+                    <input type="email" class="form-control newsletter-input" placeholder="Enter your email" required>
+                    <button type="submit" class="btn newsletter-btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <div class="footer-logo">WARLORD GAMING</div>
+                    <p class="footer-description">Your ultimate destination for gaming. Discover new worlds, connect with players, and experience gaming like never before.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+                    <h5 class="footer-heading">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#featured">Games</a></li>
+                        <li><a href="community.html">Community</a></li>
+                        <li><a href="news.html">News</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+                    <h5 class="footer-heading">News Categories</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Game Releases</a></li>
+                        <li><a href="#">Updates & Patches</a></li>
+                        <li><a href="#">Esports</a></li>
+                        <li><a href="#">Industry News</a></li>
+                        <li><a href="#">Reviews</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4">
+                    <h5 class="footer-heading">Newsletter</h5>
+                    <p class="footer-description">Subscribe to get updates on gaming news and community events.</p>
+                    <div class="newsletter-form">
+                        <input type="email" class="form-control newsletter-input" placeholder="Your email">
+                        <button class="btn newsletter-btn" type="submit">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Warlord Gaming. All rights reserved. | Designed by Warlord</p>
+            </div>
+        </div>
+    </footer>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar-custom');
+            if (window.scrollY > 100) {
+                navbar.classList.add('sticky-nav');
+            } else {
+                navbar.classList.remove('sticky-nav');
+            }
+        });
+
+
+        document.querySelectorAll('.category-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                
+                document.querySelectorAll('.category-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                this.classList.add('active');
+                
+                
+                const category = this.textContent;
+                if(category !== 'All News') {
+                    alert(`Filtering by: ${category}\n\nThis would filter the news content in a real implementation.`);
+                }
+            });
+        });
+
+        
+        document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            alert(`Thank you for subscribing with: ${email}\nYou will receive our latest news updates!`);
+            this.reset();
+        });
+    </script>
+</body>
+</html>

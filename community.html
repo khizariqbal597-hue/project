@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warlord Gaming - Community Hub</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6C5CE7;
+            --secondary: #A29BFE;
+            --accent: #FF7675;
+            --teal: #00CEC9;
+            --dark: #0F0F1A;
+            --darker: #090914;
+            --text: #F5F6FA;
+            --gray: #B8B8CC;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+        }
+        
+        
+        .main-header {
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            padding: 15px 0;
+            border-bottom: 2px solid var(--primary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .gaming-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--primary), var(--teal));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(108, 92, 231, 0.5);
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+        
+        .logo-subtitle {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+        
+    
+        .navbar-custom {
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(108, 92, 231, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .nav-link-custom {
+            color: var(--text) !important;
+            font-weight: 500;
+            margin: 0 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 15px !important;
+            border-radius: 5px;
+        }
+        
+        .nav-link-custom:hover {
+            color: var(--primary) !important;
+            background: rgba(108, 92, 231, 0.1);
+        }
+        
+        .nav-link-custom.active {
+            color: var(--primary) !important;
+            background: rgba(108, 92, 231, 0.15);
+        }
+        
+        .nav-link-custom::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 15px;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link-custom:hover::after,
+        .nav-link-custom.active::after {
+            width: calc(100% - 30px);
+        }
+        
+        .search-bar {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(108, 92, 231, 0.3);
+            color: var(--text);
+            border-radius: 30px;
+            padding: 10px 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .search-bar:focus {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.25rem rgba(108, 92, 231, 0.25);
+            color: var(--text);
+        }
+        
+        .user-actions .btn {
+            color: var(--text);
+            background: rgba(108, 92, 231, 0.2);
+            border: 1px solid rgba(108, 92, 231, 0.4);
+            border-radius: 30px;
+            padding: 8px 20px;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+        }
+        
+        .user-actions .btn:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+        }
+        
+        
+        .community-hero {
+            background: linear-gradient(rgba(15, 15, 26, 0.85), rgba(15, 15, 26, 0.9)), 
+                        url('https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 150px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .community-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(108, 92, 231, 0.2) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 118, 117, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 20% 80%, rgba(0, 206, 201, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--primary), var(--teal), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.1;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: var(--secondary);
+            line-height: 1.6;
+        }
+        
+        .btn-primary-custom {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(108, 92, 231, 0.6);
+        }
+        
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+        
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        
+        .streams-section {
+            background: linear-gradient(var(--darker) 0%, var(--dark) 100%);
+        }
+        
+        .stream-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(108, 92, 231, 0.2);
+        }
+        
+        .stream-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(108, 92, 231, 0.3);
+            border-color: var(--primary);
+        }
+        
+        .stream-thumbnail {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            position: relative;
+        }
+        
+        .live-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .live-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .stream-info {
+            padding: 20px;
+        }
+        
+        .stream-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        
+        .stream-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .viewer-count {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        
+        .stats-section {
+            background: linear-gradient(rgba(15, 15, 26, 0.9), rgba(15, 15, 26, 0.9)), 
+                        url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .stat-card {
+            background: rgba(15, 15, 26, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(108, 92, 231, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px rgba(108, 92, 231, 0.2);
+        }
+        
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--teal);
+            display: block;
+            line-height: 1;
+        }
+        
+        .stat-label {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+        
+        
+        .forums-section {
+            background: linear-gradient(var(--darker) 0%, var(--dark) 100%);
+        }
+        
+        .forum-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(108, 92, 231, 0.2);
+        }
+        
+        .forum-card:hover {
+            transform: translateX(10px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px rgba(108, 92, 231, 0.2);
+        }
+        
+        .forum-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .forum-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .forum-stats {
+            display: flex;
+            gap: 15px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .forum-description {
+            color: var(--gray);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .latest-post {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(108, 92, 231, 0.2);
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .post-info {
+            flex: 1;
+        }
+        
+        .post-title {
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 5px;
+        }
+        
+        .post-meta {
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+        
+        
+        .events-section {
+            background: linear-gradient(var(--dark) 0%, var(--darker) 100%);
+        }
+        
+        .event-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(108, 92, 231, 0.2);
+        }
+        
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(108, 92, 231, 0.3);
+            border-color: var(--primary);
+        }
+        
+        .event-date {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .event-day {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+        
+        .event-month {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+        
+        .event-info {
+            padding: 20px;
+        }
+        
+        .event-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        
+        .event-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .event-meta i {
+            color: var(--teal);
+            margin-right: 5px;
+        }
+        
+        .event-description {
+            color: var(--gray);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .event-participants {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .participant-avatars {
+            display: flex;
+        }
+        
+        .participant-avatars .user-avatar {
+            width: 30px;
+            height: 30px;
+            font-size: 0.8rem;
+            margin-left: -10px;
+            border: 2px solid var(--dark);
+        }
+        
+        .participant-avatars .user-avatar:first-child {
+            margin-left: 0;
+        }
+        
+        .btn-outline-custom {
+            background: transparent;
+            border: 2px solid var(--teal);
+            color: var(--teal);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-custom:hover {
+            background: var(--teal);
+            color: var(--dark);
+            transform: translateY(-2px);
+        }
+        
+        
+        .discord-section {
+            background: linear-gradient(rgba(15, 15, 26, 0.9), rgba(15, 15, 26, 0.9)), 
+                        url('https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .discord-card {
+            background: rgba(15, 15, 26, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid rgba(108, 92, 231, 0.3);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .discord-icon {
+            font-size: 4rem;
+            color: #5865F2;
+            margin-bottom: 20px;
+        }
+        
+        .discord-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+        
+        .discord-description {
+            color: var(--gray);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .btn-discord {
+            background: #5865F2;
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-discord:hover {
+            background: #4752C4;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(88, 101, 242, 0.4);
+        }
+        
+        
+        .footer {
+            background: var(--darker);
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(108, 92, 231, 0.3);
+        }
+        
+        .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--primary), var(--teal));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+        
+        .footer-description {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(108, 92, 231, 0.2);
+            color: var(--secondary);
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .footer-heading {
+            color: var(--text);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--primary);
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--teal);
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(108, 92, 231, 0.2);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .gaming-logo {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .gaming-logo {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="main-header">
+        <div class="container">
+            <div class="logo-container">
+                <h1 class="gaming-logo">WARLORD</h1>
+                <div>
+                    <div class="logo-subtitle">GAMING</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-nav">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="games.html">Games</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom active" href="community.html">Community</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="News.html">News</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="support.html">Support</a>
+                    </li>
+                </ul>
+                <form class="d-flex me-3">
+                    <input class="form-control search-bar" type="search" placeholder="Search community..." aria-label="Search">
+                </form>
+                <div class="user-actions d-flex align-items-center">
+                    <button class="btn">Login</button>
+                    <button class="btn">Register</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    
+    <section class="community-hero">
+        <div class="container">
+            <h1 class="hero-title">WARLORD GAMING COMMUNITY</h1>
+            <p class="hero-subtitle">Connect with fellow gamers, join discussions, participate in events, and be part of our growing gaming family.</p>
+            <button class="btn btn-primary-custom">JOIN OUR DISCORD <i class="fab fa-discord ms-2"></i></button>
+        </div>
+    </section>
+
+
+    <section class="stats-section section-padding">
+        <div class="container">
+            <h2 class="section-title">COMMUNITY STATS</h2>
+            
+            <div class="row g-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <span class="stat-number">125K</span>
+                        <div class="stat-label">ACTIVE MEMBERS</div>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <span class="stat-number">58K</span>
+                        <div class="stat-label">FORUM POSTS</div>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <span class="stat-number">247</span>
+                        <div class="stat-label">EVENTS THIS MONTH</div>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <span class="stat-number">86</span>
+                        <div class="stat-label">TOURNAMENTS WON</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="streams-section section-padding">
+        <div class="container">
+            <h2 class="section-title">LIVE STREAMS</h2>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="stream-card">
+                        <div class="stream-thumbnail">
+                            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Stream" class="stream-thumbnail">
+                            <div class="live-badge">LIVE</div>
+                        </div>
+                        <div class="stream-info">
+                            <h3 class="stream-title">Warlord Championship Finals - Day 3</h3>
+                            <div class="stream-meta">
+                                <span>ProGamer92</span>
+                                <span class="viewer-count"><i class="fas fa-eye"></i> 2.4K</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="stream-card">
+                        <div class="stream-thumbnail">
+                            <img src="https://images.unsplash.com/photo-1592155931584-901ac15763e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Stream" class="stream-thumbnail">
+                            <div class="live-badge">LIVE</div>
+                        </div>
+                        <div class="stream-info">
+                            <h3 class="stream-title">Cyberpunk 2077 - New DLC First Look</h3>
+                            <div class="stream-meta">
+                                <span>GameMaster</span>
+                                <span class="viewer-count"><i class="fas fa-eye"></i> 1.8K</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="stream-card">
+                        <div class="stream-thumbnail">
+                            <img src="https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Stream" class="stream-thumbnail">
+                            <div class="live-badge">LIVE</div>
+                        </div>
+                        <div class="stream-info">
+                            <h3 class="stream-title">Far Cry 6 Co-op with Viewers</h3>
+                            <div class="stream-meta">
+                                <span>CoopQueen</span>
+                                <span class="viewer-count"><i class="fas fa-eye"></i> 956</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="forums-section section-padding">
+        <div class="container">
+            <h2 class="section-title">COMMUNITY FORUMS</h2>
+            
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="forum-card">
+                        <div class="forum-header">
+                            <h3 class="forum-title">General Discussion</h3>
+                            <div class="forum-stats">
+                                <span>24.5K Topics</span>
+                                <span>182K Posts</span>
+                            </div>
+                        </div>
+                        <p class="forum-description">Chat about anything gaming related, share your experiences, and connect with the community.</p>
+                        <div class="latest-post">
+                            <div class="user-avatar">JD</div>
+                            <div class="post-info">
+                                <div class="post-title">What's your favorite game of 2023 so far?</div>
+                                <div class="post-meta">By JohnDoe · 2 hours ago</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="forum-card">
+                        <div class="forum-header">
+                            <h3 class="forum-title">Game Help & Support</h3>
+                            <div class="forum-stats">
+                                <span>8.2K Topics</span>
+                                <span>42K Posts</span>
+                            </div>
+                        </div>
+                        <p class="forum-description">Get help with game issues, technical problems, or ask for tips and strategies.</p>
+                        <div class="latest-post">
+                            <div class="user-avatar">SG</div>
+                            <div class="post-info">
+                                <div class="post-title">Cyberpunk 2077: How to unlock secret ending?</div>
+                                <div class="post-meta">By SarahGamer · 5 hours ago</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="forum-card">
+                        <div class="forum-header">
+                            <h3 class="forum-title">Tournaments & Events</h3>
+                            <div class="forum-stats">
+                                <span>1.5K Topics</span>
+                                <span>15K Posts</span>
+                            </div>
+                        </div>
+                        <p class="forum-description">Find information about upcoming tournaments, events, and competitive gaming.</p>
+                        <div class="latest-post">
+                            <div class="user-avatar">WL</div>
+                            <div class="post-info">
+                                <div class="post-title">Summer Championship 2023 - Registration Open!</div>
+                                <div class="post-meta">By WarlordAdmin · 1 day ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="events-section section-padding">
+        <div class="container">
+            <h2 class="section-title">UPCOMING EVENTS</h2>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="event-card">
+                        <div class="event-date">
+                            <div class="event-day">15</div>
+                            <div class="event-month">JULY</div>
+                        </div>
+                        <div class="event-info">
+                            <h3 class="event-title">Warlord Summer Championship</h3>
+                            <div class="event-meta">
+                                <span><i class="fas fa-clock"></i> 6:00 PM EST</span>
+                                <span><i class="fas fa-users"></i> 128 Players</span>
+                            </div>
+                            <p class="event-description">Annual summer gaming championship with $10,000 prize pool across multiple games.</p>
+                            <div class="event-participants">
+                                <div class="participant-avatars">
+                                    <div class="user-avatar">TP</div>
+                                    <div class="user-avatar">MG</div>
+                                    <div class="user-avatar">VR</div>
+                                    <div class="user-avatar">+125</div>
+                                </div>
+                                <button class="btn btn-outline-custom">Register</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="event-card">
+                        <div class="event-date">
+                            <div class="event-day">22</div>
+                            <div class="event-month">JULY</div>
+                        </div>
+                        <div class="event-info">
+                            <h3 class="event-title">Community Game Night</h3>
+                            <div class="event-meta">
+                                <span><i class="fas fa-clock"></i> 8:00 PM EST</span>
+                                <span><i class="fas fa-users"></i> Open to All</span>
+                            </div>
+                            <p class="event-description">Casual gaming night featuring Among Us, Jackbox Games, and other party games.</p>
+                            <div class="event-participants">
+                                <div class="participant-avatars">
+                                    <div class="user-avatar">AL</div>
+                                    <div class="user-avatar">BK</div>
+                                    <div class="user-avatar">CM</div>
+                                    <div class="user-avatar">+89</div>
+                                </div>
+                                <button class="btn btn-outline-custom">Join</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="event-card">
+                        <div class="event-date">
+                            <div class="event-day">05</div>
+                            <div class="event-month">AUG</div>
+                        </div>
+                        <div class="event-info">
+                            <h3 class="event-title">Developer Q&A Session</h3>
+                            <div class="event-meta">
+                                <span><i class="fas fa-clock"></i> 4:00 PM EST</span>
+                                <span><i class="fas fa-users"></i> Special Guests</span>
+                            </div>
+                            <p class="event-description">Live Q&A with developers from Rockstar Games about upcoming projects.</p>
+                            <div class="event-participants">
+                                <div class="participant-avatars">
+                                    <div class="user-avatar">RG</div>
+                                    <div class="user-avatar">CD</div>
+                                    <div class="user-avatar">+0</div>
+                                </div>
+                                <button class="btn btn-outline-custom">RSVP</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="discord-section section-padding">
+        <div class="container">
+            <div class="discord-card">
+                <div class="discord-icon">
+                    <i class="fab fa-discord"></i>
+                </div>
+                <h2 class="discord-title">Join Our Discord</h2>
+                <p class="discord-description">Connect with thousands of gamers in real-time, join voice channels, participate in events, and be the first to know about community news and updates.</p>
+                <button class="btn btn-discord">
+                    <i class="fab fa-discord"></i> Join Discord Server
+                </button>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <div class="footer-logo">WARLORD GAMING</div>
+                    <p class="footer-description">Your ultimate destination for gaming. Discover new worlds, connect with players, and experience gaming like never before.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+                    <h5 class="footer-heading">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#featured">Games</a></li>
+                        <li><a href="community.html">Community</a></li>
+                        <li><a href="#">News</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+                    <h5 class="footer-heading">Community</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Forums</a></li>
+                        <li><a href="#">Events</a></li>
+                        <li><a href="#">Tournaments</a></li>
+                        <li><a href="#">Streams</a></li>
+                        <li><a href="#">Leaderboards</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4">
+                    <h5 class="footer-heading">Newsletter</h5>
+                    <p class="footer-description">Subscribe to get updates on community events and gaming news.</p>
+                    <div class="newsletter-form">
+                        <input type="email" class="form-control newsletter-input" placeholder="Your email">
+                        <button class="btn newsletter-btn" type="submit">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Warlord Gaming. All rights reserved. | Designed by Warlord</p>
+            </div>
+        </div>
+    </footer>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+    
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar-custom');
+            if (window.scrollY > 100) {
+                navbar.classList.add('sticky-nav');
+            } else {
+                navbar.classList.remove('sticky-nav');
+            }
+        });
+    </script>
+</body>
+</html>

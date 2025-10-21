@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warlord Gaming - Ultimate Gaming Destination</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6C5CE7;
+            --secondary: #A29BFE;
+            --accent: #FF7675;
+            --teal: #00CEC9;
+            --dark: #0F0F1A;
+            --darker: #090914;
+            --text: #F5F6FA;
+            --gray: #B8B8CC;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+        }
+        
+        
+        body {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="%236C5CE7" opacity="0.7"/></svg>'), auto;
+        }
+        
+        a, button, .game-card, .nav-link {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="%23FF7675" opacity="0.9"/></svg>'), pointer;
+        }
+        
+        
+        .main-header {
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            padding: 15px 0;
+            border-bottom: 2px solid var(--primary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .gaming-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--primary), var(--teal));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(108, 92, 231, 0.5);
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+        
+        .logo-subtitle {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+        
+        
+        .navbar-custom {
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(108, 92, 231, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .nav-link-custom {
+            color: var(--text) !important;
+            font-weight: 500;
+            margin: 0 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 15px !important;
+            border-radius: 5px;
+        }
+        
+        .nav-link-custom:hover {
+            color: var(--primary) !important;
+            background: rgba(108, 92, 231, 0.1);
+        }
+        
+        .nav-link-custom.active {
+            color: var(--primary) !important;
+            background: rgba(108, 92, 231, 0.15);
+        }
+        
+        .nav-link-custom::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 15px;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link-custom:hover::after,
+        .nav-link-custom.active::after {
+            width: calc(100% - 30px);
+        }
+        
+        .mega-menu {
+            position: absolute;
+            left: 0;
+            top: 100%;
+            width: 100%;
+            background: rgba(15, 15, 26, 0.98);
+            backdrop-filter: blur(15px);
+            border-top: 1px solid rgba(108, 92, 231, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+        
+        .nav-item.dropdown:hover .mega-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .mega-menu-column h5 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .mega-menu-link {
+            display: block;
+            color: var(--gray);
+            padding: 5px 0;
+            transition: all 0.2s ease;
+        }
+        
+        .mega-menu-link:hover {
+            color: var(--teal);
+            padding-left: 5px;
+        }
+        
+        .search-bar {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(108, 92, 231, 0.3);
+            color: var(--text);
+            border-radius: 30px;
+            padding: 10px 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .search-bar:focus {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.25rem rgba(108, 92, 231, 0.25);
+            color: var(--text);
+        }
+        
+        .user-actions .btn {
+            color: var(--text);
+            background: rgba(108, 92, 231, 0.2);
+            border: 1px solid rgba(108, 92, 231, 0.4);
+            border-radius: 30px;
+            padding: 8px 20px;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+        }
+        
+        .user-actions .btn:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+        }
+        
+        .cart-icon, .wishlist-icon {
+            position: relative;
+            color: var(--text);
+            font-size: 1.3rem;
+            margin-left: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .cart-icon:hover, .wishlist-icon:hover {
+            color: var(--primary);
+        }
+        
+        .cart-count, .wishlist-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        
+        .hero-section {
+            background: linear-gradient(rgba(15, 15, 26, 0.85), rgba(15, 15, 26, 0.9)), 
+                        url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 150px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(108, 92, 231, 0.2) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 118, 117, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 20% 80%, rgba(0, 206, 201, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--primary), var(--teal), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.1;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: var(--secondary);
+            line-height: 1.6;
+        }
+        
+        .hero-cta {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+        
+        .btn-primary-custom {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(108, 92, 231, 0.6);
+        }
+        
+        .btn-outline-custom {
+            background: transparent;
+            border: 2px solid var(--teal);
+            color: var(--teal);
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-custom:hover {
+            background: var(--teal);
+            color: var(--dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 206, 201, 0.4);
+        }
+        
+        .platform-badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .platform-badge {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .platform-badge:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+        }
+        
+        .news-ticker {
+            background: rgba(0, 0, 0, 0.3);
+            border-top: 1px solid rgba(108, 92, 231, 0.3);
+            border-bottom: 1px solid rgba(108, 92, 231, 0.3);
+            padding: 10px 0;
+            margin-top: 30px;
+            overflow: hidden;
+        }
+        
+        .ticker-content {
+            display: inline-block;
+            white-space: nowrap;
+            animation: ticker 30s linear infinite;
+        }
+        
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        .ticker-item {
+            display: inline-block;
+            margin: 0 30px;
+            color: var(--teal);
+            font-weight: 500;
+        }
+        
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+        
+        .games-section {
+            padding: 80px 0;
+            background: linear-gradient(var(--darker) 0%, var(--dark) 100%);
+        }
+        
+        .game-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(108, 92, 231, 0.2);
+            height: 100%;
+            position: relative;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 20px 40px rgba(108, 92, 231, 0.3);
+            border-color: var(--primary);
+        }
+        
+        .game-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .game-card:hover .game-img {
+            transform: scale(1.05);
+        }
+        
+        .game-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .game-card-body {
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .game-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        
+        .game-description {
+            color: var(--gray);
+            margin-bottom: 15px;
+            line-height: 1.5;
+            font-size: 0.9rem;
+        }
+        
+        .game-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .game-rating {
+            color: gold;
+        }
+        
+        .game-price {
+            font-weight: 700;
+            color: var(--teal);
+        }
+        
+        .game-specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .spec-tag {
+            background: rgba(108, 92, 231, 0.2);
+            color: var(--secondary);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+        
+        .spec-tag:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .game-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .game-btn {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        .game-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(108, 92, 231, 0.4);
+        }
+        
+        .wishlist-btn {
+            background: transparent;
+            border: 1px solid var(--teal);
+            color: var(--teal);
+            width: 40px;
+            border-radius: 50%;
+        }
+        
+        .wishlist-btn:hover {
+            background: var(--teal);
+            color: var(--dark);
+        }
+        
+        
+        .categories-section {
+            padding: 80px 0;
+            background: linear-gradient(var(--dark) 0%, var(--darker) 100%);
+        }
+        
+        .category-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(108, 92, 231, 0.2);
+            height: 100%;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(108, 92, 231, 0.3);
+            border-color: var(--primary);
+        }
+        
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .category-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        
+        .category-count {
+            color: var(--teal);
+            font-weight: 600;
+        }
+        
+        
+        .community-section {
+            padding: 80px 0;
+            background: linear-gradient(rgba(15, 15, 26, 0.9), rgba(15, 15, 26, 0.9)), 
+                        url('https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .stream-embed {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+        }
+        
+        .community-stats {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+        
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        
+        .footer {
+            background: var(--darker);
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(108, 92, 231, 0.3);
+        }
+        
+        .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--primary), var(--teal));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+        
+        .footer-description {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(108, 92, 231, 0.2);
+            color: var(--secondary);
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .footer-heading {
+            color: var(--text);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--primary);
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--teal);
+            padding-left: 5px;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 15px;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(108, 92, 231, 0.3);
+            border-right: none;
+            border-radius: 30px 0 0 30px;
+            padding: 10px 15px;
+            color: var(--text);
+        }
+        
+        .newsletter-btn {
+            background: var(--primary);
+            border: 1px solid var(--primary);
+            border-radius: 0 30px 30px 0;
+            color: white;
+            padding: 10px 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .newsletter-btn:hover {
+            background: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(108, 92, 231, 0.2);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .gaming-logo {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .user-actions {
+                margin-top: 15px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .gaming-logo {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="main-header">
+        <div class="container">
+            <div class="logo-container">
+                <h1 class="gaming-logo">WARLORD</h1>
+                <div>
+                    <div class="logo-subtitle">GAMING</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-nav">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+        
+<ul class="navbar-nav me-auto">
+    <li class="nav-item">
+        <a class="nav-link nav-link-custom active" href="index.html" >Home</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link nav-link-custom" href="games.html">Games</a>
+    </li>
+   <li class="nav-item">
+    <a class="nav-link nav-link-custom" href="community.html">Community</a>
+</li>
+    <li class="nav-item">
+        <a class="nav-link nav-link-custom" href="News.html">News</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link nav-link-custom" href="support.html">Support</a>
+    </li>
+</ul>
+                <form class="d-flex me-3">
+                    <input class="form-control search-bar" type="search" placeholder="Search games..." aria-label="Search">
+                </form>
+                <div class="user-actions d-flex align-items-center">
+                    <a href="#" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">3</span>
+                    </a>
+                    <a href="#" class="wishlist-icon">
+                        <i class="fas fa-heart"></i>
+                        <span class="wishlist-count">7</span>
+                    </a>
+                    <button class="btn">Login</button>
+                    <button class="btn">Register</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="hero-title">IMMERSE YOURSELF IN EPIC WORLDS</h1>
+            <p class="hero-subtitle">Discover the latest and greatest games, connect with fellow gamers, and experience gaming like never before with Warlord Gaming.</p>
+            
+            <div class="hero-cta">
+                <button class="btn btn-primary-custom">EXPLORE GAMES <i class="fas fa-chevron-right ms-2"></i></button>
+                <button class="btn btn-outline-custom">JOIN COMMUNITY</button>
+            </div>
+            
+            <div class="platform-badges">
+                <div class="platform-badge">
+                    <i class="fab fa-steam"></i>
+                    <span>Steam</span>
+                </div>
+                <div class="platform-badge">
+                    <i class="fab fa-playstation"></i>
+                    <span>PlayStation</span>
+                </div>
+                <div class="platform-badge">
+                    <i class="fab fa-xbox"></i>
+                    <span>Xbox</span>
+                </div>
+                <div class="platform-badge">
+                    <i class="fas fa-gamepad"></i>
+                    <span>Nintendo</span>
+                </div>
+            </div>
+            
+            <div class="news-ticker">
+                <div class="ticker-content">
+                    <span class="ticker-item">🎮 New Release: Cyberpunk 2077 Phantom Liberty - Available Now!</span>
+                    <span class="ticker-item">🔥 Summer Sale: Up to 80% off on selected titles</span>
+                    <span class="ticker-item">🏆 Tournament: Warlord Championship starts next week</span>
+                    <span class="ticker-item">⭐ Update: Elden Ring expansion announced</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="games-section">
+        <div class="container">
+            <h2 class="section-title">FEATURED GAMES</h2>
+            
+            <div class="row g-4">
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="game-card">
+                        <img src="images/cyberpunk2077.jpg" class="game-img" alt="Cyberpunk 2077">
+                        <div class="game-badge">NEW</div>
+                        <div class="game-card-body">
+                            <h3 class="game-title">Cyberpunk 2077</h3>
+                            <p class="game-description">An open-world, action-adventure RPG set in the megalopolis of Night City.</p>
+                            <div class="game-meta">
+                                <div class="game-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <div class="game-price">$49.99</div>
+                            </div>
+                            <div class="game-specs">
+                                <span class="spec-tag">Open World</span>
+                                <span class="spec-tag">RPG</span>
+                                <span class="spec-tag">FPS</span>
+                            </div>
+                            <div class="game-actions">
+                                <button class="btn game-btn">ADD TO CART</button>
+                                <button class="btn wishlist-btn"><i class="far fa-heart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="game-card">
+                        <img src="images/witcher 3.jpg" class="game-img" alt="The Witcher 3">
+                        <div class="game-card-body">
+                            <h3 class="game-title">The Witcher 3</h3>
+                            <p class="game-description">A story-driven, open world adventure set in a dark fantasy universe.</p>
+                            <div class="game-meta">
+                                <div class="game-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="game-price">$39.99</div>
+                            </div>
+                            <div class="game-specs">
+                                <span class="spec-tag">Fantasy</span>
+                                <span class="spec-tag">RPG</span>
+                                <span class="spec-tag">Open World</span>
+                            </div>
+                            <div class="game-actions">
+                                <button class="btn game-btn">ADD TO CART</button>
+                                <button class="btn wishlist-btn"><i class="far fa-heart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="game-card">
+                        <img src="images/farcry6.webp" class="game-img" alt="Far Cry 6">
+                        <div class="game-badge">SALE</div>
+                        <div class="game-card-body">
+                            <h3 class="game-title">Far Cry 6</h3>
+                            <p class="game-description">Join the revolution and liberate a nation from its oppressive ruler.</p>
+                            <div class="game-meta">
+                                <div class="game-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <div class="game-price">$29.99 <small class="text-decoration-line-through text-muted">$59.99</small></div>
+                            </div>
+                            <div class="game-specs">
+                                <span class="spec-tag">FPS</span>
+                                <span class="spec-tag">Open World</span>
+                                <span class="spec-tag">Action</span>
+                            </div>
+                            <div class="game-actions">
+                                <button class="btn game-btn">ADD TO CART</button>
+                                <button class="btn wishlist-btn"><i class="far fa-heart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="game-card">
+                        <img src="images/assassain creed.webp"   class="game-img" alt="Assassin's Creed Mirage">
+                        
+                        <div class="game-badge">PRE-ORDER</div>
+                        <div class="game-card-body">
+                            <h3 class="game-title">Assassin's Creed Mirage</h3>
+                            <p class="game-description">Return to the roots of the franchise with stealth, parkour, and assassinations.</p>
+                            <div class="game-meta">
+                                <div class="game-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <div class="game-price">$59.99</div>
+                            </div>
+                            <div class="game-specs">
+                                <span class="spec-tag">Stealth</span>
+                                <span class="spec-tag">Action</span>
+                                <span class="spec-tag">Parkour</span>
+                            </div>
+                            <div class="game-actions">
+                                <button class="btn game-btn">PRE-ORDER</button>
+                                <button class="btn wishlist-btn"><i class="far fa-heart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="categories-section">
+        <div class="container">
+            <h2 class="section-title">GAME CATEGORIES</h2>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-fighter-jet"></i>
+                        </div>
+                        <h3 class="category-title">Action</h3>
+                        <p>Fast-paced games with combat and adventure</p>
+                        <div class="category-count">248 Games</div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-dragon"></i>
+                        </div>
+                        <h3 class="category-title">RPG</h3>
+                        <p>Role-playing games with deep stories</p>
+                        <div class="category-count">156 Games</div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-chess"></i>
+                        </div>
+                        <h3 class="category-title">Strategy</h3>
+                        <p>Tactical games requiring planning</p>
+                        <div class="category-count">98 Games</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="community-section">
+        <div class="container">
+            <h2 class="section-title">JOIN OUR COMMUNITY</h2>
+            
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="stream-embed">
+                        
+                        <div style="background: #1a1a2e; height: 400px; display: flex; align-items: center; justify-content: center; border-radius: 15px;">
+                            <div class="text-center">
+                                <i class="fas fa-broadcast-tower" style="font-size: 4rem; color: var(--primary); margin-bottom: 20px;"></i>
+                                <h3 style="color: var(--text);">LIVE STREAM COMING SOON</h3>
+                                <p style="color: var(--gray);">Our community streams will be available here</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="community-stats">
+                        <div class="stat">
+                            <span class="stat-number">125K</span>
+                            <span class="stat-label">ACTIVE PLAYERS</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">2.4K</span>
+                            <span class="stat-label">ONLINE NOW</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">58</span>
+                            <span class="stat-label">TOURNAMENTS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <div class="footer-logo">WARLORD GAMING</div>
+                    <p class="footer-description">Your ultimate destination for gaming. Discover new worlds, connect with players, and experience gaming like never before.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+                    <h5 class="footer-heading">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Games</a></li>
+                        <li><a href="#">Community</a></li>
+                        <li><a href="#">News</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+                    <h5 class="footer-heading">Categories</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Action</a></li>
+                        <li><a href="#">Adventure</a></li>
+                        <li><a href="#">RPG</a></li>
+                        <li><a href="#">Strategy</a></li>
+                        <li><a href="#">Sports</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4">
+                    <h5 class="footer-heading">Newsletter</h5>
+                    <p class="footer-description">Subscribe to get updates on new games and special offers.</p>
+                    <form class="newsletter-form">
+                        <input type="email" class="form-control newsletter-input" placeholder="Your email">
+                        <button class="btn newsletter-btn" type="submit">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Warlord Gaming. All rights reserved. | Designed by Warlord </p>
+            </div>
+        </div>
+    </footer>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar-custom');
+            if (window.scrollY > 100) {
+                navbar.classList.add('sticky-nav');
+            } else {
+                navbar.classList.remove('sticky-nav');
+            }
+        });
+        
+        
+        document.querySelectorAll('.game-card').forEach(card => {
+            card.addEventListener('mousemove', function(e) {
+                const x = e.clientX - this.getBoundingClientRect().left;
+                const y = e.clientY - this.getBoundingClientRect().top;
+                
+                const centerX = this.offsetWidth / 2;
+                const centerY = this.offsetHeight / 2;
+                
+                const angleX = (y - centerY) / 10;
+                const angleY = (centerX - x) / 10;
+                
+                this.style.transform = `perspective(1000px) rotateX(${angleX}deg) rotateY(${angleY}deg) translateY(-10px)`;
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(-10px)';
+            });
+        });
+    </script>
+</body>
+</html>

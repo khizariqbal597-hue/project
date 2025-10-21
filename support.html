@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warlord Gaming - Support Center</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6C5CE7;
+            --secondary: #A29BFE;
+            --accent: #FF7675;
+            --teal: #00CEC9;
+            --dark: #0F0F1A;
+            --darker: #090914;
+            --text: #F5F6FA;
+            --gray: #B8B8CC;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+        }
+        
+        
+        .main-header {
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            padding: 15px 0;
+            border-bottom: 2px solid var(--primary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .gaming-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--primary), var(--teal));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(108, 92, 231, 0.5);
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+        
+        .logo-subtitle {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+        
+        
+        .navbar-custom {
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(108, 92, 231, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .nav-link-custom {
+            color: var(--text) !important;
+            font-weight: 500;
+            margin: 0 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 15px !important;
+            border-radius: 5px;
+        }
+        
+        .nav-link-custom:hover {
+            color: var(--primary) !important;
+            background: rgba(108, 92, 231, 0.1);
+        }
+        
+        .nav-link-custom.active {
+            color: var(--primary) !important;
+            background: rgba(108, 92, 231, 0.15);
+        }
+        
+        .nav-link-custom::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 15px;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link-custom:hover::after,
+        .nav-link-custom.active::after {
+            width: calc(100% - 30px);
+        }
+        
+        .search-bar {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(108, 92, 231, 0.3);
+            color: var(--text);
+            border-radius: 30px;
+            padding: 10px 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .search-bar:focus {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.25rem rgba(108, 92, 231, 0.25);
+            color: var(--text);
+        }
+        
+        .user-actions .btn {
+            color: var(--text);
+            background: rgba(108, 92, 231, 0.2);
+            border: 1px solid rgba(108, 92, 231, 0.4);
+            border-radius: 30px;
+            padding: 8px 20px;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+        }
+        
+        .user-actions .btn:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+        }
+        
+        
+        .support-hero {
+            background: linear-gradient(rgba(15, 15, 26, 0.85), rgba(15, 15, 26, 0.9)), 
+                        url('https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 150px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .support-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(108, 92, 231, 0.2) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 118, 117, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 20% 80%, rgba(0, 206, 201, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--primary), var(--teal), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.1;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: var(--secondary);
+            line-height: 1.6;
+        }
+        
+        .btn-primary-custom {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(108, 92, 231, 0.6);
+        }
+        
+        .btn-outline-custom {
+            background: transparent;
+            border: 2px solid var(--teal);
+            color: var(--teal);
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-custom:hover {
+            background: var(--teal);
+            color: var(--dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 206, 201, 0.4);
+        }
+        
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+        
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        
+        .help-categories {
+            background: linear-gradient(var(--darker) 0%, var(--dark) 100%);
+        }
+        
+        .help-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(108, 92, 231, 0.2);
+            height: 100%;
+        }
+        
+        .help-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(108, 92, 231, 0.3);
+            border-color: var(--primary);
+        }
+        
+        .help-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .help-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+        
+        .help-description {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        
+        .faq-section {
+            background: linear-gradient(var(--dark) 0%, var(--darker) 100%);
+        }
+        
+        .faq-accordion .accordion-item {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid rgba(108, 92, 231, 0.2);
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .faq-accordion .accordion-button {
+            background: transparent;
+            color: var(--text);
+            font-weight: 600;
+            padding: 20px;
+            border: none;
+            box-shadow: none;
+        }
+        
+        .faq-accordion .accordion-button:not(.collapsed) {
+            background: rgba(108, 92, 231, 0.1);
+            color: var(--primary);
+        }
+        
+        .faq-accordion .accordion-button::after {
+            filter: invert(1);
+        }
+        
+        .faq-accordion .accordion-body {
+            color: var(--gray);
+            padding: 20px;
+            border-top: 1px solid rgba(108, 92, 231, 0.2);
+        }
+        
+        
+        .contact-methods {
+            background: linear-gradient(var(--darker) 0%, var(--dark) 100%);
+        }
+        
+        .contact-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(108, 92, 231, 0.2);
+            height: 100%;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px rgba(108, 92, 231, 0.2);
+        }
+        
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--teal);
+        }
+        
+        .contact-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+        
+        .contact-info {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .contact-action {
+            color: var(--teal);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-action:hover {
+            color: var(--primary);
+            gap: 10px;
+        }
+        
+        
+        .support-form-section {
+            background: linear-gradient(rgba(15, 15, 26, 0.9), rgba(15, 15, 26, 0.9)), 
+                        url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .support-form-card {
+            background: rgba(15, 15, 26, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 40px;
+            border: 1px solid rgba(108, 92, 231, 0.3);
+        }
+        
+        .form-title {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        
+        .form-subtitle {
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+        
+        .form-control-custom {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(108, 92, 231, 0.3);
+            border-radius: 10px;
+            padding: 12px 15px;
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+        
+        .form-control-custom:focus {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.25rem rgba(108, 92, 231, 0.25);
+            color: var(--text);
+        }
+        
+        .form-label {
+            color: var(--text);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        
+        
+        .status-section {
+            background: linear-gradient(var(--dark) 0%, var(--darker) 100%);
+        }
+        
+        .status-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(108, 92, 231, 0.2);
+        }
+        
+        .status-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .status-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .status-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .status-online {
+            background: rgba(0, 206, 201, 0.2);
+            color: var(--teal);
+        }
+        
+        .status-maintenance {
+            background: rgba(255, 118, 117, 0.2);
+            color: var(--accent);
+        }
+        
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(108, 92, 231, 0.2);
+        }
+        
+        .status-item:last-child {
+            border-bottom: none;
+        }
+        
+        .service-name {
+            color: var(--text);
+            font-weight: 500;
+        }
+        
+        .service-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        
+        .status-operational {
+            background: var(--teal);
+        }
+        
+        .status-degraded {
+            background: orange;
+        }
+        
+        .status-outage {
+            background: var(--accent);
+        }
+        
+    
+        .footer {
+            background: var(--darker);
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(108, 92, 231, 0.3);
+        }
+        
+        .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--primary), var(--teal));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+        
+        .footer-description {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(108, 92, 231, 0.2);
+            color: var(--secondary);
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .footer-heading {
+            color: var(--text);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--primary);
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--teal);
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(108, 92, 231, 0.2);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .gaming-logo {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .gaming-logo {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.7rem;
+            }
+            
+            .support-form-card {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="main-header">
+        <div class="container">
+            <div class="logo-container">
+                <h1 class="gaming-logo">WARLORD</h1>
+                <div>
+                    <div class="logo-subtitle">GAMING</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-nav">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="index.html#featured">Games</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="community.html">Community</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="news.html">News</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom active" href="support.html">Support</a>
+                    </li>
+                </ul>
+                <form class="d-flex me-3">
+                    <input class="form-control search-bar" type="search" placeholder="Search support..." aria-label="Search">
+                </form>
+                <div class="user-actions d-flex align-items-center">
+                    <button class="btn">Login</button>
+                    <button class="btn">Register</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    
+    <section class="support-hero">
+        <div class="container">
+            <h1 class="hero-title">SUPPORT CENTER</h1>
+            <p class="hero-subtitle">Get help with your gaming experience, technical issues, account problems, and more. Our support team is here to assist you 24/7.</p>
+            <div class="hero-cta">
+                <button class="btn btn-primary-custom">CONTACT SUPPORT</button>
+                <button class="btn btn-outline-custom">BROWSE FAQ</button>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="help-categories section-padding">
+        <div class="container">
+            <h2 class="section-title">HOW CAN WE HELP YOU?</h2>
+            
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="help-card">
+                        <div class="help-icon">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <h3 class="help-title">Game Issues</h3>
+                        <p class="help-description">Trouble with game installation, performance, crashes, or gameplay problems?</p>
+                        <button class="btn btn-outline-custom">Get Help</button>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="help-card">
+                        <div class="help-icon">
+                            <i class="fas fa-user-cog"></i>
+                        </div>
+                        <h3 class="help-title">Account & Billing</h3>
+                        <p class="help-description">Issues with login, password reset, payment methods, or subscription?</p>
+                        <button class="btn btn-outline-custom">Get Help</button>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="help-card">
+                        <div class="help-icon">
+                            <i class="fas fa-desktop"></i>
+                        </div>
+                        <h3 class="help-title">Technical Support</h3>
+                        <p class="help-description">Hardware compatibility, system requirements, or technical troubleshooting?</p>
+                        <button class="btn btn-outline-custom">Get Help</button>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="help-card">
+                        <div class="help-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="help-title">Community & Social</h3>
+                        <p class="help-description">Problems with friends list, chat, reporting players, or community features?</p>
+                        <button class="btn btn-outline-custom">Get Help</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="faq-section section-padding">
+        <div class="container">
+            <h2 class="section-title">FREQUENTLY ASKED QUESTIONS</h2>
+            
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="faq-accordion accordion" id="faqAccordion">
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    How do I reset my password?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    To reset your password, go to the login page and click "Forgot Password". Enter your email address associated with your Warlord Gaming account, and we'll send you a password reset link. If you don't receive the email within 10 minutes, check your spam folder or contact our support team.
+                                </div>
+                            </div>
+                        </div>
+                        
+                
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    What are the system requirements for Warlord games?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    System requirements vary by game. You can find specific requirements on each game's store page. Generally, we recommend Windows 10/11, 8GB RAM, DirectX 11 compatible graphics card, and at least 50GB of free storage space for most modern titles.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    How do I request a refund?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    You can request a refund within 14 days of purchase if you have played the game for less than 2 hours. Go to your Purchase History, select the game you want to refund, and click "Request Refund". Refunds are typically processed within 5-7 business days.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    Why is my game crashing?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Game crashes can be caused by various factors including outdated drivers, insufficient system resources, or corrupted game files. Try updating your graphics drivers, verifying game files through the Warlord Launcher, and ensuring your system meets the minimum requirements.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                    How do I report a player for cheating or harassment?
+                                </button>
+                            </h2>
+                            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    You can report players directly through the game interface or via our website. Go to the player's profile, click the report button, and select the appropriate category. Provide as much evidence as possible (screenshots, video clips) to help our moderation team take appropriate action.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="contact-methods section-padding">
+        <div class="container">
+            <h2 class="section-title">CONTACT SUPPORT</h2>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3 class="contact-title">Live Chat</h3>
+                        <p class="contact-info">Get immediate help from our support agents</p>
+                        <p class="contact-info"><strong>Available:</strong> 24/7</p>
+                        <a href="#" class="contact-action">
+                            Start Chat <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3 class="contact-title">Email Support</h3>
+                        <p class="contact-info">Send us a detailed message about your issue</p>
+                        <p class="contact-info"><strong>Response:</strong> Within 24 hours</p>
+                        <a href="#" class="contact-action">
+                            Send Email <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3 class="contact-title">Phone Support</h3>
+                        <p class="contact-info">Speak directly with our support team</p>
+                        <p class="contact-info"><strong>Hours:</strong> 9AM-9PM EST</p>
+                        <a href="#" class="contact-action">
+                            Call Now <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="status-section section-padding">
+        <div class="container">
+            <h2 class="section-title">SYSTEM STATUS</h2>
+            
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="status-card">
+                        <div class="status-header">
+                            <h3 class="status-title">Service Status</h3>
+                            <span class="status-badge status-online">All Systems Operational</span>
+                        </div>
+                        
+                        <div class="status-items">
+                            <div class="status-item">
+                                <span class="service-name">Game Servers</span>
+                                <div class="service-status">
+                                    <div class="status-dot status-operational"></div>
+                                    <span>Operational</span>
+                                </div>
+                            </div>
+                            
+                            <div class="status-item">
+                                <span class="service-name">Matchmaking</span>
+                                <div class="service-status">
+                                    <div class="status-dot status-operational"></div>
+                                    <span>Operational</span>
+                                </div>
+                            </div>
+                            
+                            <div class="status-item">
+                                <span class="service-name">Authentication</span>
+                                <div class="service-status">
+                                    <div class="status-dot status-operational"></div>
+                                    <span>Operational</span>
+                                </div>
+                            </div>
+                            
+                            <div class="status-item">
+                                <span class="service-name">Store & Payments</span>
+                                <div class="service-status">
+                                    <div class="status-dot status-operational"></div>
+                                    <span>Operational</span>
+                                </div>
+                            </div>
+                            
+                            <div class="status-item">
+                                <span class="service-name">Cloud Saves</span>
+                                <div class="service-status">
+                                    <div class="status-dot status-degraded"></div>
+                                    <span>Degraded Performance</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="support-form-section section-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="support-form-card">
+                        <h2 class="form-title">Submit a Support Ticket</h2>
+                        <p class="form-subtitle">Can't find what you're looking for? Send us a detailed message and we'll get back to you as soon as possible.</p>
+                        
+                        <form id="supportForm">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Full Name</label>
+                                        <input type="text" class="form-control form-control-custom" placeholder="Enter your name" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Email Address</label>
+                                        <input type="email" class="form-control form-control-custom" placeholder="Enter your email" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Issue Category</label>
+                                <select class="form-control form-control-custom" required>
+                                    <option value="">Select a category</option>
+                                    <option value="technical">Technical Issue</option>
+                                    <option value="account">Account Problem</option>
+                                    <option value="billing">Billing & Payment</option>
+                                    <option value="gameplay">Gameplay Issue</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Subject</label>
+                                <input type="text" class="form-control form-control-custom" placeholder="Brief description of your issue" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Description</label>
+                                <textarea class="form-control form-control-custom" rows="5" placeholder="Please provide detailed information about your issue..." required></textarea>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Attachments (Optional)</label>
+                                <input type="file" class="form-control form-control-custom">
+                                <div class="form-text">You can attach screenshots, error logs, or other files that might help us understand your issue (Max: 10MB)</div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary-custom w-100">Submit Support Ticket</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <div class="footer-logo">WARLORD GAMING</div>
+                    <p class="footer-description">Your ultimate destination for gaming. Discover new worlds, connect with players, and experience gaming like never before.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+                    <h5 class="footer-heading">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#featured">Games</a></li>
+                        <li><a href="community.html">Community</a></li>
+                        <li><a href="news.html">News</a></li>
+                        <li><a href="support.html">Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+                    <h5 class="footer-heading">Support</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">System Status</a></li>
+                        <li><a href="#">Refund Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4">
+                    <h5 class="footer-heading">Support Resources</h5>
+                    <p class="footer-description">Need immediate help? Check our knowledge base or contact our support team.</p>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-custom">Knowledge Base</button>
+                        <button class="btn btn-primary-custom">Contact Support</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Warlord Gaming. All rights reserved. | Designed for Gamers by Gamers</p>
+            </div>
+        </div>
+    </footer>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar-custom');
+            if (window.scrollY > 100) {
+                navbar.classList.add('sticky-nav');
+            } else {
+                navbar.classList.remove('sticky-nav');
+            }
+        });
+
+        
+        document.getElementById('supportForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            
+            const formData = new FormData(this);
+            const name = this.querySelector('input[type="text"]').value;
+            
+            
+            alert(`Thank you, ${name}! Your support ticket has been submitted successfully.\n\nOur support team will contact you within 24 hours.`);
+            
+            
+            this.reset();
+        });
+
+        
+        document.querySelectorAll('.help-card .btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const category = this.closest('.help-card').querySelector('.help-title').textContent;
+                alert(`Redirecting to ${category} support section...\n\nIn a real implementation, this would navigate to the specific help category.`);
+            });
+        });
+
+        
+        document.querySelectorAll('.contact-action').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const method = this.closest('.contact-card').querySelector('.contact-title').textContent;
+                alert(`Initiating ${method}...\n\nThis would open the appropriate contact method in a real implementation.`);
+            });
+        });
+    </script>
+</body>
+</html>
